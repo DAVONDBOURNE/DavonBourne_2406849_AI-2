@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to your Phone Galaxy account to access your cart, orders and exclusive deals.">
+  <title>Login | Phone Galaxy</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header-top">
+        <span>📞 +1 (876) 555-0199 | 📧 2406849@students.utech.edu.jm</span>
+        <span>🚚 Free Shipping on orders over J$7,750!</span>
+      </div>
+      <nav class="nav-main" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Phone Galaxy Home">
+          <span class="logo-icon">📱</span>
+          <span>Phone</span>Galaxy
+        </a>
+        <div class="nav-links">
+          <a href="index.html">🏠 Home</a>
+          <a href="products.html">🛍️ Products</a>
+          <a href="cart.html">🛒 Cart</a>
+          <a href="about.html">ℹ️ About</a>
+        </div>
+        <div class="nav-icons">
+          <a href="cart.html" aria-label="Shopping cart">
+            🛒 <span id="cart-count">0</span>
+          </a>
+          <a href="login.html" id="auth-nav-link" aria-label="Login" class="active">👤</a>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       LOGIN FORM (IA#2: Form Validation, Event Handling)
+       ============================================================ -->
+  <main class="auth-section" role="main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon">🔐</div>
+        <h2>Welcome Back</h2>
+        <p>Login to your Phone Galaxy account</p>
+      </div>
+
+      <div class="auth-body">
+        <form id="login-form" novalidate>
+          <!-- Username / Email Field -->
+          <div class="form-group">
+            <label for="login-username">Username or Email <span class="required">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-username" name="username" placeholder="Enter username or email" required aria-required="true">
+            </div>
+            <p class="error-msg" role="alert"></p>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="login-password">Password <span class="required">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" name="password" placeholder="Enter your password" required aria-required="true">
+            </div>
+            <p class="error-msg" role="alert"></p>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label>
+              <input type="checkbox" name="remember"> Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
+            🔓 Login
+          </button>
+
+          <!-- Demo credentials hint -->
+          <p style="text-align:center; margin-top:1rem; font-size:0.85rem; color:#999;">
+            Demo: username <strong>demo</strong> / password <strong>demo123</strong>
+          </p>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="register.html">Create Account →</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Phone Galaxy. All rights reserved. | IA#2 E-Commerce Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

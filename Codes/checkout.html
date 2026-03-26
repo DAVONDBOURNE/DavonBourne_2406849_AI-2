@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your order. Enter shipping details and confirm your purchase at Phone Galaxy.">
+  <title>Checkout | Phone Galaxy</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header-top">
+        <span>📞 +1 (876) 555-0199 | 📧 2406849@students.utech.edu.jm</span>
+        <span>🔒 Secure Checkout</span>
+      </div>
+      <nav class="nav-main" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Phone Galaxy Home">
+          <span class="logo-icon">📱</span>
+          <span>Phone</span>Galaxy
+        </a>
+        <div class="nav-links">
+          <a href="index.html">🏠 Home</a>
+          <a href="products.html">🛍️ Products</a>
+          <a href="cart.html">🛒 Cart</a>
+          <a href="about.html">ℹ️ About</a>
+        </div>
+        <div class="nav-icons">
+          <a href="cart.html" aria-label="Shopping cart">
+            🛒 <span id="cart-count">0</span>
+          </a>
+          <a href="login.html" id="auth-nav-link" aria-label="Login">👤</a>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="container">
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>›</span>
+      <a href="cart.html">Cart</a> <span>›</span>
+      <strong>Checkout</strong>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CHECKOUT PAGE (IA#2: Form Validation, Cart Summary, Buttons)
+       Shows: Order summary, shipping details, payment, confirm/cancel
+       ============================================================ -->
+  <main class="checkout-section page-wrapper" role="main">
+    <div class="container">
+      <h2 class="section-title">💳 Checkout</h2>
+
+      <div class="checkout-container">
+
+        <!-- Left: Shipping & Payment Form -->
+        <div>
+          <!-- Shipping Information -->
+          <div class="checkout-form-card" style="margin-bottom: 1.5rem;">
+            <h3>📦 Shipping Information</h3>
+            <form id="checkout-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ship-firstname">First Name <span class="required">*</span></label>
+                  <input type="text" id="ship-firstname" name="firstname" placeholder="John" required aria-required="true">
+                  <p class="error-msg" role="alert"></p>
+                </div>
+                <div class="form-group">
+                  <label for="ship-lastname">Last Name <span class="required">*</span></label>
+                  <input type="text" id="ship-lastname" name="lastname" placeholder="Doe" required aria-required="true">
+                  <p class="error-msg" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-email">Email <span class="required">*</span></label>
+                <input type="email" id="ship-email" name="email" placeholder="john@example.com" required aria-required="true">
+                <p class="error-msg" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="ship-phone" name="phone" placeholder="+1 (876) 555-0000" required aria-required="true">
+                <p class="error-msg" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-address">Street Address <span class="required">*</span></label>
+                <input type="text" id="ship-address" name="address" placeholder="123 Main Street" required aria-required="true">
+                <p class="error-msg" role="alert"></p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ship-city">City <span class="required">*</span></label>
+                  <input type="text" id="ship-city" name="city" placeholder="Kingston" required aria-required="true">
+                  <p class="error-msg" role="alert"></p>
+                </div>
+                <div class="form-group">
+                  <label for="ship-parish">Parish / State <span class="required">*</span></label>
+                  <select id="ship-parish" name="parish" required aria-required="true">
+                    <option value="">Select Parish</option>
+                    <option value="Kingston">Kingston</option>
+                    <option value="St. Andrew">St. Andrew</option>
+                    <option value="St. Catherine">St. Catherine</option>
+                    <option value="Clarendon">Clarendon</option>
+                    <option value="Manchester">Manchester</option>
+                    <option value="St. Elizabeth">St. Elizabeth</option>
+                    <option value="Westmoreland">Westmoreland</option>
+                    <option value="Hanover">Hanover</option>
+                    <option value="St. James">St. James</option>
+                    <option value="Trelawny">Trelawny</option>
+                    <option value="St. Ann">St. Ann</option>
+                    <option value="St. Mary">St. Mary</option>
+                    <option value="Portland">Portland</option>
+                    <option value="St. Thomas">St. Thomas</option>
+                  </select>
+                  <p class="error-msg" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Amount Being Paid (IA#2 requirement) -->
+              <div class="form-group">
+                <label for="ship-amount">Amount Being Paid (JMD)</label>
+                <input type="text" id="ship-amount" name="amount" placeholder="Auto-calculated" readonly
+                  style="background:#f8f9fa; font-weight:700; color:var(--accent);">
+              </div>
+            </form>
+          </div>
+
+          <!-- Payment Method (IA#2: Event Handling) -->
+          <div class="checkout-form-card">
+            <h3>💳 Payment Method</h3>
+            <div class="payment-methods">
+              <div class="payment-method selected" data-method="card">
+                <div class="icon">💳</div>
+                <p>Credit Card</p>
+              </div>
+              <div class="payment-method" data-method="paypal">
+                <div class="icon">🅿️</div>
+                <p>PayPal</p>
+              </div>
+              <div class="payment-method" data-method="cod">
+                <div class="icon">💵</div>
+                <p>Cash on Delivery</p>
+              </div>
+            </div>
+
+            <!-- Card Fields -->
+            <div id="card-fields">
+              <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" aria-label="Credit card number">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" aria-label="Card expiry date">
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="text" id="card-cvv" placeholder="123" maxlength="4" aria-label="Card CVV">
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm & Cancel Buttons (IA#2 requirement) -->
+            <div class="checkout-actions">
+              <button type="button" class="btn btn-danger" onclick="cancelCheckout()" aria-label="Cancel checkout">
+                ✖ Cancel
+              </button>
+              <button type="submit" class="btn btn-success" onclick="document.getElementById('checkout-form').dispatchEvent(new Event('submit'))" aria-label="Confirm order">
+                ✅ Confirm Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Order Summary Sidebar -->
+        <div class="order-summary-card">
+          <h3>🧾 Order Summary</h3>
+          <div id="order-items">
+            <!-- Rendered by JS -->
+          </div>
+          <div id="order-summary-totals" style="margin-top: 1rem;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Phone Galaxy. All rights reserved. | IA#2 E-Commerce Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <!-- IA#2: Auto-fill the amount field with cart total -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const amountField = document.getElementById('ship-amount');
+      if (amountField) {
+        const totals = getCartTotals();
+        amountField.value = formatJMD(totals.total);
+      }
+    });
+  </script>
+</body>
+</html>
